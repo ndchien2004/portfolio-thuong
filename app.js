@@ -1,40 +1,21 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const tinh=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* ---- Tấm chỉ: nối đinh i với đinh k*i. k nguyên thì hình có k-1 đỉnh ---- */
-let inan=false;
-const MAU=['#1d1b52','#d3203f','#fffef8'];
-function ve(c,o){
- const css=c.clientWidth||(inan?380:0);if(!css)return;const d=Math.min(devicePixelRatio||1,2),s=Math.round(css*d);
- if(c.width!==s){c.width=c.height=s}
- const g=c.getContext('2d'),R=s*.475,m=s/2,n=o.n,nho=css<130;g.clearRect(0,0,s,s);if(inan&&!nho){g.fillStyle='#f7c325';g.beginPath();g.arc(m,m,m,0,7);g.fill()}
- const P=i=>{const a=i/n*2*Math.PI+Math.PI+(o.xoay||0),r=R*(1-o.meo*(1-Math.cos(2*a+1))/2);return[m+r*Math.cos(a),m+r*Math.sin(a)]};
- const M=nho?[o.mau||MAU[0]]:MAU,het=n*o.moc;
- M.forEach((mau,j)=>{g.beginPath();for(let i=0;i<het;i++){if(M.length>1&&Math.floor(i/n*6)%3!==j)continue;const[a,b]=P(i),[x,y]=P(i*o.k);g.moveTo(a,b);g.lineTo(x,y)}g.strokeStyle=mau;g.lineWidth=(nho?.65:.85)*d;g.stroke()});
- if(!nho){g.fillStyle=MAU[0];const b=Math.max(1,Math.round(n/110));for(let i=0;i<n;i+=b){const[x,y]=P(i);g.beginPath();g.arc(x,y,1.7*d,0,7);g.fill()}}
-}
-const em=t=>t<0?0:t>1?1:1-Math.pow(1-t,3),tam=[];
-$$('canvas.chi').forEach(c=>{const nho=!!c.closest('.vong');
- const t={c,k:+c.dataset.k,n:nho?(c.closest(".day")?44:90):330,mau:c.dataset.mau,meo:0,moc:1,t0:0,thay:false,nho};tam.push(t);
- new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!t.thay)t.t0=performance.now();t.thay=v;if(v)chay()},{threshold:.05}).observe(c)});
-let dang=false;
-function khung(now){let con=false;
- for(const t of tam){if(!t.thay)continue;const e=(now-t.t0)/(t.nho?900:2600),p=tinh||inan?1:em(e);
-  t.kn=t.tay??(t.k+(1-p)*1.6);t.moc=tinh||inan?1:em(e*1.6);
-  t.meo=t.nho||tinh||inan?0:.16*(1+Math.sin(now/3800))/2*Math.min(1,Math.max(0,e-1));
-  if(!t.nho||e<1.1||t.ve!==t.c.clientWidth){ve(t.c,{k:t.kn,n:t.n,meo:t.meo,moc:t.moc,mau:t.mau});t.ve=t.c.clientWidth}
-  if(!tinh&&(!t.nho||e<1.1))con=true}
- dang=con;if(con)requestAnimationFrame(khung)}
-function chay(){if(!dang){dang=true;requestAnimationFrame(khung)}}
-addEventListener('resize',()=>{tam.forEach(t=>t.ve=0);chay()});
-const keo=$('#keo');keo.oninput=()=>{const t=tam[0];t.tay=+keo.value;$('#dinh').textContent=Number.isInteger(+keo.value)?(keo.value-1)+' đỉnh':'đang đan';if(tinh)ve(t.c,{k:t.tay,n:t.n,meo:0,moc:1});chay()};
-addEventListener('beforeprint',()=>{inan=true;tam.forEach(t=>ve(t.c,{k:t.k,n:t.n,meo:0,moc:1,mau:t.mau}))});addEventListener('afterprint',()=>{inan=false;chay()});
+/* ---- Hình 2D cho từng bài, chuyển động nằm trong style.css ---- */
+const HINH={
+1:'<path fill="#1f5fd0" d="M14 34q0-6 6-6h26l10 12h44q6 0 6 6v50H14z"/><g class="cd giay"><rect x="30" y="34" width="60" height="50" rx="3" fill="#fff"/><path d="M40 46h40M40 56h28" stroke="#9db8d6" stroke-width="5" stroke-linecap="round"/></g><path fill="#6aa0f5" d="M14 58h92v36q0 6-6 6H20q-6 0-6-6z"/>',
+2:'<rect x="22" y="14" width="62" height="86" rx="5" fill="#fff"/><path d="M34 32h38M34 46h38M34 60h24M34 74h34" stroke="#9fcfb8" stroke-width="5" stroke-linecap="round"/><g class="cd kinh"><path d="M82 82l18 18" stroke="#16324f" stroke-width="10" stroke-linecap="round"/><circle cx="68" cy="68" r="21" fill="#d9f5e7" stroke="#17845a" stroke-width="7"/></g>',
+3:'<path fill="#fff" d="M22 18h76q8 0 8 8v52q0 8-8 8H54L34 104V86H22q-8 0-8-8V26q0-8 8-8z"/><g stroke-width="8" stroke-linecap="round"><path class="cd dong d1" d="M30 36h20" stroke="#f3b49a"/><path class="cd dong d2" d="M30 52h38" stroke="#ea7f57"/><path class="cd dong d3" d="M30 68h60" stroke="#c94a20"/></g>',
+4:'<rect x="12" y="14" width="96" height="92" rx="5" fill="#fff"/><g fill="#e0a100"><rect class="cd cotg c1" x="24" y="66" width="14" height="28"/><rect class="cd cotg c2" x="44" y="50" width="14" height="44"/><rect class="cd cotg c3" x="64" y="28" width="14" height="66" fill="#16324f"/><rect class="cd cotg c4" x="84" y="56" width="14" height="38"/></g>',
+5:'<ellipse cx="60" cy="68" rx="46" ry="40" fill="#e2483d"/><path fill="#2b8a57" d="M60 34L38 24l14-2 4-12h8l4 12 14 2z"/><circle cx="60" cy="70" r="25" fill="#fff"/><path d="M60 50v4M60 86v4M40 70h4M76 70h4" stroke="#c9b3b8" stroke-width="4" stroke-linecap="round"/><path class="cd kim" d="M60 70V56" stroke="#16324f" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="70" r="4" fill="#16324f"/>',
+6:'<path d="M6 92h108" stroke="#5b4bc4" stroke-width="6" stroke-linecap="round"/><g fill="#fff" stroke="#5b4bc4" stroke-width="4"><circle cx="16" cy="92" r="6"/><circle cx="60" cy="92" r="6"/><circle cx="104" cy="92" r="6"/></g><g class="cd tau"><path fill="#5b4bc4" d="M18 40q0-6 6-6h56q18 0 22 24l2 18q0 4-4 4H18z"/><path fill="#fff" d="M28 44h14v14H28zM48 44h14v14H48zM68 44h12q8 0 11 14H68z"/><path fill="#b9aef5" d="M18 66h85l1 7H18z"/></g>',
+7:'<circle cx="60" cy="60" r="44" fill="#1f5fd0"/><path class="cd tich" pathLength="100" d="M39 61l15 15 28-31" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'};
+$$('[data-hinh]').forEach(x=>x.innerHTML=`<svg viewBox="0 0 120 120">${HINH[x.dataset.hinh]}</svg>`);
 /* ---- Ba trang ---- */
 function mo(cuon){let h=location.hash.slice(1)||'gioi-thieu';const b=/^bai-[1-6]$/.test(h),tr=b?'du-an':h;if(!$(`[data-trang="${tr}"]`)){h='gioi-thieu'}
  const T=$(`[data-trang="${b?'du-an':h}"]`).dataset.trang;$$('[data-trang]').forEach(x=>x.hidden=x.dataset.trang!==T);
  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+T?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#mucluc').hidden=b;$$('.baihoc').forEach(x=>x.hidden=x.id!=='p-'+h);$('.day').hidden=!b;
  $$('.day a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
- if(cuon)scrollTo({top:0,behavior:'instant'});chay()}
+ if(cuon)scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',()=>mo(true));
 $$('.baihoc').forEach(b=>{const n=$$('.the button',b),p=$$('[role=tabpanel]',b);const chon=i=>{n.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);x.tabIndex=i===j?0:-1;p[j].hidden=i!==j})};
  n.forEach((x,i)=>{x.id=b.id+'-t'+i;p[i].id=b.id+'-n'+i;x.setAttribute('aria-controls',p[i].id);p[i].setAttribute('aria-labelledby',x.id);x.onclick=()=>chon(i);x.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const j=(i+d+n.length)%n.length;chon(j);n[j].focus()}}});chon(0)});
