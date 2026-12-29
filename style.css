@@ -57,7 +57,7 @@ header nav a[aria-current]{border-color:var(--xanh)}
 /* trang bài */
 .day{gap:8px;padding:20px 0 0;flex-wrap:wrap}
 .day a{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 8px;border-radius:6px}
-.day .hinh{width:30px}.day a:hover{background:var(--mo)}.day a[aria-current]{background:var(--nen)}
+.day .hinh{width:34px;padding:4px;background:var(--nen);border-radius:4px}.day a:hover{background:var(--mo)}.day a[aria-current]{background:var(--nen)}
 .dau{display:flex;justify-content:space-between;align-items:center;gap:40px;padding:56px 0 36px}
 .dau h1{font-size:clamp(32px,4vw,48px)}.dau p{font-size:18.5px;margin-top:14px;max-width:52ch}.dau .nut{margin-top:22px}
 .dau>.hinh{width:190px;flex:none}
