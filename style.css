@@ -112,8 +112,6 @@ label.f{display:block;font-weight:600;font-size:15.5px}label.f .o{margin-top:5px
 .anh{display:grid;gap:22px;margin:18px 0}.anh.b2{grid-template-columns:1fr 1fr}.anh.b3{grid-template-columns:repeat(3,1fr)}
 figure img,figure video{border:1px solid var(--ke);border-radius:6px;width:100%}
 figcaption{font-size:15px;color:var(--nhat);line-height:1.5;margin-top:8px}
-.cho{border:1.5px dashed #8497ab;border-radius:6px;padding:20px;font-size:15px;color:var(--nhat);line-height:1.55}
-.cho b{display:block;font-size:17px;color:var(--muc);margin-bottom:4px;overflow-wrap:anywhere}
 .phieu{display:flex;height:52px;font-weight:600;margin:16px 0 10px;transform-origin:left;animation:dai .7s cubic-bezier(.2,.7,.2,1)}
 .phieu span{display:flex;align-items:center;padding:0 16px;background:var(--xanh);color:#fff}.phieu span+span{background:var(--vang);color:var(--muc);justify-content:center;padding:0 4px}
 .ga{display:grid;grid-template-columns:.8fr 1fr;gap:44px;align-items:start}
@@ -172,8 +170,8 @@ footer{border-top:1px solid var(--ke);padding:28px 0;font-size:15px;color:var(--
  .hero .sau{grid-template-columns:repeat(3,1fr)}.hero .sau a{padding:10px}.hero .sau b{font-size:10.5px}.sau .hinh{width:46px}
  .baihoc,[data-trang=tong-ket]{break-before:page}.baihoc .dau{padding:16px 20px;margin:0 0 14px}.dau>.hinh{width:84px}
  .cuon{overflow:visible}.the+.vai{padding:0}.vai h3{margin:16px 0 5px}[role=tabpanel]+[role=tabpanel]{margin-top:16px}
- table,code,.lenh,.cho,figcaption{font-size:10px}table{min-width:0!important}th,td{padding:5px 8px 5px 0}
- tr,figure,.cho,.lenh{break-inside:avoid}figure img{max-height:300px;width:auto}
+ table,code,.lenh,figcaption{font-size:10px}table{min-width:0!important}th,td{padding:5px 8px 5px 0}
+ tr,figure,.lenh{break-inside:avoid}figure img{max-height:300px;width:auto}
  .anh.b3{grid-template-columns:repeat(3,1fr)}.anh.b2{grid-template-columns:1fr 1fr}.ga{grid-template-columns:.7fr 1fr}
- .cho{padding:10px}.cho b{font-size:12px}.canh,.loi{padding-bottom:16px}
+ .canh,.loi{padding-bottom:16px}
 }

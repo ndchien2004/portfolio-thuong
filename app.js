@@ -19,9 +19,6 @@ function mo(cuon){let h=location.hash.slice(1)||'gioi-thieu';const b=/^bai-[1-6]
 addEventListener('hashchange',()=>mo(true));
 $$('.baihoc').forEach(b=>{const n=$$('.the button',b),p=$$('[role=tabpanel]',b);const chon=i=>{n.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);x.tabIndex=i===j?0:-1;p[j].hidden=i!==j})};
  n.forEach((x,i)=>{x.id=b.id+'-t'+i;p[i].id=b.id+'-n'+i;x.setAttribute('aria-controls',p[i].id);p[i].setAttribute('aria-labelledby',x.id);x.onclick=()=>chon(i);x.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const j=(i+d+n.length)%n.length;chon(j);n[j].focus()}}});chon(0)});
-/* ảnh/video minh chứng: có tệp thì hiện, chưa có thì giữ ô hướng dẫn */
-$$('[data-tep]').forEach(o=>{const v=/mp4$/.test(o.dataset.tep),m=document.createElement(v?'video':'img');const xong=()=>{const f=document.createElement('figure'),c=document.createElement('figcaption');c.textContent=o.dataset.chu;f.append(m,c);o.replaceWith(f)};
- if(v){m.controls=true;m.preload='metadata';m.onloadedmetadata=xong}else{m.alt=o.dataset.chu;m.onload=xong}m.src='assets/minh-chung/'+o.dataset.tep});
 const nhom=(r,f)=>{const b=$$('button',r);b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',x===y));f(i,x)});b[0].click()};
 /* ---- Bài 1 ---- */
 const TH='ThucHanh_GiangThuong/',G='GhiChuQuanTrong.txt',D='DiChuyen.txt';
