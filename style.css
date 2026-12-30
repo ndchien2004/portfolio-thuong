@@ -102,3 +102,38 @@ figure{margin:0 0 14px}figure img{border:1.5px solid var(--ke);border-radius:12p
  .chuyen{justify-content:flex-end}.ke{display:none}
 }
 @media print{header,.muc,.day,.chuyen,.hang,.chu{display:none}.trang{display:block}.js .trang:not(.hien),.js .tab:not(.hien){display:block}.trai{position:static;height:auto;padding:0}.phai{min-height:0;padding:0}.cuon{overflow:visible}table.rong{min-width:0}}
+
+/* ---- chuyển động ---- */
+:root{--em:cubic-bezier(.22,1,.36,1)}
+@keyframes len{from{opacity:0;transform:translateY(16px)}}
+@keyframes cham{from{opacity:0;transform:scale(0)}}
+@keyframes dai{from{transform:scaleX(0)}}
+
+/* phần mới hiện lên lần lượt */
+.js .trang.hien .trai>*,.js .trang.hien .phai>:not(.tab),.js .tab.hien>*,.js .trang.hien .luoi>li,.js .trang.hien .bon>.o{animation:len .5s var(--em) backwards}
+.js .trang.hien .trai>:nth-child(2),.js .tab.hien>:nth-child(2),.js .trang.hien .phai>:nth-child(2):not(.tab),.js .trang.hien .bon>:nth-child(2),.js .trang.hien .luoi>:nth-child(2){animation-delay:60ms}
+.js .trang.hien .trai>:nth-child(3),.js .tab.hien>:nth-child(3),.js .trang.hien .bon>:nth-child(3),.js .trang.hien .luoi>:nth-child(3){animation-delay:120ms}
+.js .trang.hien .trai>:nth-child(4),.js .tab.hien>:nth-child(4),.js .trang.hien .bon>:nth-child(4),.js .trang.hien .luoi>:nth-child(4){animation-delay:180ms}
+.js .trang.hien .trai>:nth-child(n+5),.js .tab.hien>:nth-child(n+5),.js .trang.hien .luoi>:nth-child(5){animation-delay:230ms}
+.js .trang.hien .luoi>:nth-child(6){animation-delay:280ms}
+.js .trang.hien .chu{animation:none}
+.js .trang.hien .chu circle{transform-box:fill-box;transform-origin:center;animation:cham .45s var(--em) var(--d) backwards}
+.js .tab.hien .cot b{transform-origin:left;animation:dai .8s var(--em) .2s backwards}
+
+/* ô đang chọn trượt tới mục vừa bấm */
+.muc,header nav{position:relative;isolation:isolate}
+.muc::before,header nav::before{content:"";position:absolute;top:0;left:0;z-index:-1;background:var(--man);border-radius:99px;pointer-events:none}
+.muc::before{right:0;height:var(--h,0px);transform:translateY(var(--y,0px));transition:transform .4s var(--em),height .4s var(--em)}
+header nav::before{width:var(--w,0px);height:var(--h,0px);transform:translate(var(--x,0px),var(--y,0px));transition:transform .4s var(--em),width .4s var(--em)}
+.js .muc a[aria-current],.js header nav a[aria-current]{background:none;color:#fff}
+.muc a,header nav a{transition:color .25s,background-color .2s}
+
+/* rê chuột và mở phần thu gọn */
+.nut,.chon a{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,transform .25s var(--em)}
+.nut:hover,.chon a:hover{transform:translateY(-2px)}
+.luoi a{transition:background-color .2s,border-color .2s,transform .3s var(--em)}.luoi a:hover{transform:translateY(-4px)}
+details[open]>div{animation:len .4s var(--em)}
+@supports selector(::details-content){:root{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .35s var(--em),content-visibility .35s allow-discrete}details[open]::details-content{height:auto}}
+
+/* người dùng tắt hiệu ứng trong máy, hoặc khi in */
+@media(prefers-reduced-motion:reduce),print{*,*::before,*::after,details::details-content{animation:none!important;transition:none!important}}
