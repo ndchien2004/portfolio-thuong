@@ -2,4 +2,7 @@
 
 Web tĩnh, mở `index.html` là chạy, không cần build. Push lên `main` thì Vercel tự cập nhật.
 
-126 chấm trên trang là 126 phiếu khảo sát ở bài 4, 9 chấm đỏ là 9 phiếu bị loại. Mỗi phần có một cách xếp chấm riêng, nằm trong `CANH` ở `app.js`. Phím mũi tên trái, phải để lật trang.
+- `index.html`: toàn bộ nội dung (trang đầu, 6 bài, tổng kết).
+- `style.css`: giao diện.
+- `app.js`: chuyển trang theo địa chỉ `#bai-1`, `#tong-ket`...
+- `tai-lieu/`: báo cáo PDF của 6 bài. `assets/`: ảnh và phông chữ.
